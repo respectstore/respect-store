@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Respect Store | متجر ريسبكت – تفريم قاتشا</title>
+  <meta name="description" content="متجر Respect الرسمي – تفريم، حسابات، ولكمون، وتطوير لجميع ألعاب القاتشا" />
+  <meta name="theme-color" content="#0b1426" />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Respect" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1426;
+      --bg2: #111d35;
+      --card: rgba(18, 32, 58, 0.9);
+      --accent: #3b9eff;
+      --accent2: #6ec8ff;
+      --glow: rgba(59, 158, 255, 0.28);
+      --text: #eef5ff;
+      --muted: #94aecb;
+      --border: rgba(59, 158, 255, 0.2);
+      --success: #34d399;
+      --radius: 18px;
+    }
+    [data-theme="light"] {
+      --bg: #f0f6ff;
+      --bg2: #ffffff;
+      --card: rgba(255,255,255,0.95);
+      --accent: #0077e6;
+      --accent2: #0095ff;
+      --glow: rgba(0,119,230,0.18);
+      --text: #0b1426;
+      --muted: #5a7394;
+      --border: rgba(0,119,230,0.15);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height:1.8; letter-spacing:0;
+      min-height:100vh; overflow-x:hidden;
+    }
+    .bg {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background:
+        radial-gradient(ellipse 90% 60% at 15% -5%, rgba(59,158,255,0.14), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 95% 100%, rgba(110,200,255,0.08), transparent 50%);
+    }
+    .container { width:100%; max-width:1080px; margin:0 auto; padding:0 16px; position:relative; z-index:1; }
+    header {
+      position:sticky; top:0; z-index:100;
+      background:rgba(11,20,38,0.88); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+    }
+    [data-theme="light"] header { background:rgba(255,255,255,0.92); }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:11px 0; gap:10px; }
+    .logo { display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--text); }
+    .logo img { width:40px; height:40px; border-radius:11px; object-fit:cover; box-shadow:0 0 14px var(--glow); }
+    .logo-text { font-weight:800; font-size:1.2rem; }
+    .logo-text span { color:var(--accent2); }
+    .nav-actions { display:flex; gap:7px; }
+    .icon-btn {
+      width:38px; height:38px; border-radius:11px; border:1px solid var(--border);
+      background:var(--card); color:var(--text); font-size:1.05rem;
+      display:flex; align-items:center; justify-content:center; cursor:pointer; transition:0.2s;
+    }
+    .icon-btn:hover { border-color:var(--accent); background:rgba(59,158,255,0.12); }
+    .view { display:none; animation:fadeUp 0.32s ease; }
+    .view.active { display:block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      padding:12px 22px; border-radius:13px; font-weight:700; font-size:0.95rem;
+      text-decoration:none; border:none; cursor:pointer; font-family:inherit; transition:0.25s;
+    }
+    .btn-primary {
+      background:linear-gradient(135deg,#3b9eff,#00b4ff); color:#fff;
+      box-shadow:0 8px 24px var(--glow);
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 32px var(--glow); }
+    .btn-outline { background:transparent; color:var(--text); border:1.5px solid var(--border); }
+    .btn-outline:hover { border-color:var(--accent); background:rgba(59,158,255,0.1); }
+    .btn-sm { padding:8px 15px; font-size:0.86rem; border-radius:11px; }
+    .btn-full { width:100%; }
+    .hero { padding:50px 0 30px; text-align:center; }
+    .hero-badge {
+      display:inline-flex; gap:7px; align-items:center;
+      background:rgba(59,158,255,0.12); border:1px solid var(--border);
+      color:var(--accent2); font-weight:700; font-size:0.84rem;
+      padding:6px 14px; border-radius:50px; margin-bottom:16px;
+    }
+    .hero h1 {
+      font-size:clamp(1.9rem,4.8vw,2.9rem); font-weight:800; line-height:1.25; margin-bottom:12px;
+      background:linear-gradient(135deg,#fff 5%,#8fd0ff 45%,#3b9eff 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    [data-theme="light"] .hero h1 {
+      background:linear-gradient(135deg,#0b1426,#0077e6);
+      -webkit-background-clip:text; background-clip:text;
+    }
+    .hero p { color:var(--muted); font-size:1.02rem; max-width:480px; margin:0 auto 24px; }
+
+    /* Animated offers carousel */
+    .offers-carousel-wrap {
+      overflow: hidden;
+      margin: 20px 0 10px;
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+    .offers-carousel {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: scrollOffers 35s linear infinite;
+    }
+    .offers-carousel:hover { animation-play-state: paused; }
+    @keyframes scrollOffers {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    [dir="rtl"] .offers-carousel {
+      animation-name: scrollOffersRtl;
+    }
+    @keyframes scrollOffersRtl {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .carousel-card {
+      width: 260px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .carousel-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 28px var(--glow);
+    }
+    .carousel-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-card .c-body {
+      padding: 10px 12px;
+    }
+    .carousel-card .c-body h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .carousel-card .c-body p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .section { padding:32px 0 40px; }
+    .section-title { text-align:center; margin-bottom:22px; }
+    .section-title h2 { font-size:1.65rem; font-weight:800; margin-bottom:5px; }
+    .section-title p { color:var(--muted); font-size:0.95rem; }
+    .featured-card {
+      background:linear-gradient(145deg,rgba(59,158,255,0.18),rgba(14,28,52,0.95));
+      border:1.5px solid var(--accent); border-radius:22px; overflow:hidden;
+      cursor:pointer; transition:0.3s;
+    }
+    .featured-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px var(--glow); }
+    .featured-card img { width:100%; max-height:220px; object-fit:cover; }
+    .featured-body { padding:18px 16px; }
+    .featured-body h3 { font-size:1.25rem; font-weight:800; margin-bottom:6px; }
+    .featured-body p { color:var(--muted); font-size:0.9rem; margin-bottom:12px; }
+    .tag {
+      display:inline-block; padding:4px 11px; border-radius:50px; font-size:0.75rem;
+      font-weight:700; background:rgba(52,211,153,0.15); color:var(--success);
+    }
+    .games-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; }
+    .game-card {
+      background:var(--card); border:1.5px solid var(--border); border-radius:var(--radius);
+      padding:18px 10px; text-align:center; cursor:pointer;
+      transition:all 0.28s cubic-bezier(0.25,0.8,0.25,1);
+    }
+    .game-card:hover { border-color:var(--accent); transform:translateY(-5px); box-shadow:0 14px 32px var(--glow); }
+    .game-icon {
+      width:72px; height:72px; border-radius:20px; margin:0 auto 10px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:1.2rem; color:#fff; box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    }
+    .game-card h4 { font-size:0.88rem; font-weight:700; }
+    .accounts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .acc-card {
+      background:var(--card); border:1.5px solid var(--border); border-radius:18px;
+      overflow:hidden; cursor:pointer; transition:0.3s; position:relative;
+    }
+    .acc-card:hover { border-color:var(--accent); transform:translateY(-4px); box-shadow:0 14px 32px var(--glow); }
+    .acc-card img {
+      width:100%; display:block; object-fit:contain; background:#0a1220;
+      max-height:340px;
+    }
+    .acc-status {
+      position:absolute; top:10px; left:10px; padding:5px 14px; border-radius:50px;
+      font-size:0.78rem; font-weight:800; color:#fff; z-index:2;
+    }
+    .acc-status.available { background:rgba(52,211,153,0.92); }
+    .acc-status.sold { background:rgba(180,180,190,0.95); color:#1a1a1a; } /* فضي */
+
+    /* Side menu */
+    .game-side-menu {
+      display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+      margin-bottom:22px; padding:8px;
+      background:var(--card); border:1px solid var(--border); border-radius:16px;
+    }
+    .side-menu-btn {
+      flex:1; min-width:120px; padding:11px 16px; border-radius:12px;
+      border:1.5px solid var(--border); background:transparent;
+      color:var(--text); font-family:inherit; font-weight:700; font-size:0.95rem;
+      cursor:pointer; transition:0.2s;
+    }
+    .side-menu-btn:hover { border-color:var(--accent); background:rgba(59,158,255,0.1); }
+    .side-menu-btn.active {
+      background:linear-gradient(135deg,#3b9eff,#00b4ff); color:#fff;
+      border-color:transparent; box-shadow:0 6px 18px var(--glow);
+    }
+    .acc-info { padding:12px 14px; }
+    .acc-info h4 { font-size:0.95rem; font-weight:700; margin-bottom:4px; }
+    .acc-info p { font-size:0.82rem; color:var(--muted); }
+    .proofs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-bottom:24px; }
+    .proof-item {
+      position:relative; border-radius:14px; overflow:hidden;
+      border:1.5px solid var(--border); background:var(--card);
+    }
+    .proof-item img { width:100%; display:block; user-select:none; -webkit-user-drag:none; pointer-events:none; }
+    .proof-wm {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(transparent,rgba(5,12,25,0.93));
+      padding:22px 8px 8px; text-align:center;
+      font-size:0.65rem; color:var(--accent2); font-weight:700;
+    }
+    .proof-badge {
+      position:absolute; top:7px; right:7px;
+      background:rgba(59,158,255,0.92); color:#fff;
+      font-size:0.65rem; font-weight:700; padding:3px 8px; border-radius:20px;
+    }
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    @media(max-width:580px){ .stats-row{grid-template-columns:repeat(2,1fr);} }
+    .stat-card {
+      background:var(--card); border:1px solid var(--border); border-radius:14px;
+      padding:16px 10px; text-align:center;
+    }
+    .stat-num { font-size:1.55rem; font-weight:800; color:var(--accent2); }
+    .stat-label { font-size:0.8rem; color:var(--muted); margin-top:3px; font-weight:600; }
+    .page-header { padding:24px 0 16px; text-align:center; }
+    .back-btn {
+      display:inline-flex; align-items:center; gap:5px;
+      background:var(--card); border:1px solid var(--border); color:var(--text);
+      padding:7px 14px; border-radius:11px; font-weight:600; font-size:0.88rem;
+      cursor:pointer; margin-bottom:14px; transition:0.2s;
+    }
+    .back-btn:hover { border-color:var(--accent); }
+    .big-icon {
+      width:84px; height:84px; border-radius:24px; margin:0 auto 12px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:1.5rem; color:#fff; box-shadow:0 10px 28px rgba(0,0,0,0.35);
+    }
+    .page-header h1 { font-size:1.7rem; font-weight:800; margin-bottom:4px; }
+    .page-header p { color:var(--muted); }
+    .services-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; padding-bottom:36px; }
+    .service-item {
+      background:var(--card); border:1.5px solid var(--border); border-radius:16px;
+      overflow:hidden; cursor:pointer; transition:0.28s;
+    }
+    .service-item:hover { border-color:var(--accent); transform:translateY(-4px); box-shadow:0 12px 28px var(--glow); }
+    .service-item img { width:100%; height:170px; object-fit:cover; display:block; }
+    .service-item .info { padding:14px; }
+    .service-item .info h3 { font-size:1.05rem; font-weight:800; margin-bottom:5px; }
+    .service-item .info p { font-size:0.85rem; color:var(--muted); }
+    .svc-detail { max-width:620px; margin:0 auto; padding:16px 0 50px; }
+    .svc-detail .cover { width:100%; border-radius:18px; overflow:hidden; border:1px solid var(--border); margin-bottom:18px; }
+    .svc-detail .cover img { width:100%; display:block; }
+    .svc-detail h1 { font-size:1.55rem; font-weight:800; margin-bottom:8px; }
+    .svc-detail .desc { color:var(--muted); font-size:0.98rem; margin-bottom:18px; line-height:1.7; }
+    .why-us {
+      background:var(--card); border:1px solid var(--border); border-radius:16px;
+      padding:16px 18px; margin-bottom:22px;
+    }
+    .why-us h3 { font-size:1.05rem; font-weight:800; margin-bottom:10px; color:var(--accent2); }
+    .why-us ul { list-style:none; }
+    .why-us li {
+      position:relative; padding-right:18px; margin-bottom:7px; font-size:0.9rem; color:var(--muted);
+    }
+    .why-us li::before {
+      content:"✓"; position:absolute; right:0; color:var(--success); font-weight:800;
+    }
+    .qty-section h3 { font-size:1.08rem; font-weight:700; margin-bottom:12px; }
+    .qty-options { display:grid; grid-template-columns:repeat(auto-fill,minmax(105px,1fr)); gap:9px; margin-bottom:14px; }
+    .qty-btn {
+      background:var(--card); border:1.5px solid var(--border); border-radius:13px;
+      padding:12px 6px; text-align:center; cursor:pointer; transition:0.2s;
+      font-family:inherit; color:var(--text);
+    }
+    .qty-btn:hover, .qty-btn.active {
+      border-color:var(--accent); background:rgba(59,158,255,0.14);
+      box-shadow:0 0 0 2px var(--accent);
+    }
+    .qty-btn .amount { font-weight:800; font-size:1.05rem; display:block; }
+    .qty-btn .price { font-size:0.82rem; color:var(--accent2); margin-top:3px; }
+    .custom-qty { display:flex; gap:8px; margin-top:10px; }
+    .custom-qty input {
+      flex:1; background:var(--bg2); border:1.5px solid var(--border); border-radius:12px;
+      padding:11px 14px; color:var(--text); font-family:inherit; font-size:0.95rem; outline:none;
+    }
+    .custom-qty input:focus { border-color:var(--accent); }
+    .order-box {
+      background:var(--card); border:1.5px solid var(--border); border-radius:16px;
+      padding:18px; margin-top:8px;
+    }
+    .order-box .total { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:1.08rem; }
+    .order-box .total strong { color:var(--accent2); font-size:1.3rem; }
+    .order-note { font-size:0.8rem; color:var(--muted); margin-top:10px; text-align:center; }
+    .suggest-box {
+      background:var(--card); border:1.5px solid var(--border); border-radius:18px;
+      padding:24px 18px; max-width:520px; margin:0 auto;
+    }
+    .suggest-box textarea {
+      width:100%; min-height:100px; background:var(--bg2); border:1.5px solid var(--border);
+      border-radius:13px; padding:12px; color:var(--text); font-family:inherit;
+      font-size:0.95rem; resize:vertical; outline:none; margin-bottom:12px;
+    }
+    .suggest-box textarea:focus { border-color:var(--accent); }
+    .cta-box {
+      background:linear-gradient(155deg,rgba(59,158,255,0.14),rgba(11,20,38,0.95));
+      border:1.5px solid var(--border); border-radius:22px; padding:36px 20px; text-align:center;
+    }
+    .cta-box h2 { font-size:1.55rem; font-weight:800; margin-bottom:6px; }
+    .cta-box p { color:var(--muted); margin-bottom:18px; }
+    footer {
+      border-top:1px solid var(--border); padding:26px 0; text-align:center;
+      color:var(--muted); font-size:0.88rem;
+    }
+    .footer-links { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin:10px 0; }
+    .footer-links a { color:var(--muted); text-decoration:none; font-weight:600; }
+    .footer-links a:hover { color:var(--accent2); }
+    .hidden { display:none !important; }
+
+    /* ===== Sidebar ===== */
+    .sidebar { position:fixed; top:0; right:0; height:100%; width:270px; max-width:82%; background:var(--bg2);
+      border-left:1px solid var(--border); z-index:200; transform:translateX(100%); transition:transform .3s ease;
+      padding:16px; overflow-y:auto; box-shadow:-10px 0 30px rgba(0,0,0,.35); }
+    .sidebar.open { transform:none; }
+    .sb-overlay { position:fixed; inset:0; background:rgba(2,10,24,.6); opacity:0; pointer-events:none; transition:.3s; z-index:150; }
+    .sb-overlay.show { opacity:1; pointer-events:auto; }
+    .sb-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-weight:800; font-size:1.05rem; }
+    .sb-label { font-size:.78rem; color:var(--accent2); font-weight:800; margin:16px 6px 6px; }
+    .sb-link { display:block; padding:11px 14px; border-radius:12px; color:var(--text); font-weight:700; cursor:pointer; text-decoration:none; border:1px solid transparent; font-size:.95rem; }
+    .sb-link:hover { background:rgba(47,141,255,.12); border-color:var(--border); }
+    /* ===== Ad slider ===== */
+    .ad-slider { position:relative; max-width:900px; margin:0 auto; aspect-ratio:16/9; border-radius:20px; overflow:hidden;
+      border:1.5px solid var(--border); box-shadow:0 14px 40px var(--glow); background:var(--bg2); }
+    .ad-slide { position:absolute; inset:0; opacity:0; transition:opacity .7s; cursor:pointer; z-index:1; }
+    .ad-slide.active { opacity:1; z-index:2; }
+    .ad-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+    .ad-nav { position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:none;
+      background:rgba(7,26,54,.7); color:#fff; font-size:1.4rem; cursor:pointer; z-index:3; }
+    .ad-nav.prev { left:10px; } .ad-nav.next { right:10px; }
+    .ad-dots { position:absolute; bottom:10px; left:0; right:0; display:flex; justify-content:center; gap:7px; z-index:3; }
+    .ad-dot { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.45); cursor:pointer; transition:.3s; }
+    .ad-dot.active { background:#fff; width:24px; border-radius:6px; }
+    /* ===== Loyalty ===== */
+    .loyalty-card { background:linear-gradient(145deg,rgba(47,141,255,.2),rgba(8,26,54,.95)); border:1.5px solid var(--accent);
+      border-radius:22px; padding:22px 18px; max-width:760px; margin:0 auto; }
+    .loyalty-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
+    .loy-step { text-align:center; font-weight:700; font-size:.85rem; color:var(--muted); }
+    .loy-step span { display:flex; align-items:center; justify-content:center; width:52px; height:52px; margin:0 auto 6px;
+      border-radius:50%; background:var(--card); border:2px solid var(--border); font-size:1.2rem; font-weight:800; color:var(--accent2); }
+    .loy-step.gift { color:var(--text); }
+    .loy-step.gift span { background:linear-gradient(135deg,#2f8dff,#00b4ff); color:#fff; border-color:transparent; }
+    .loy-rules { list-style:none; margin-bottom:16px; }
+    .loy-rules li { position:relative; padding-right:20px; margin-bottom:8px; font-size:.9rem; color:var(--muted); }
+    .loy-rules li::before { content:"•"; position:absolute; right:4px; color:var(--accent2); font-weight:800; }
+    /* ===== Services / discounts / FAQ ===== */
+    .feat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+    .feat-card { background:var(--card); border:1.5px solid var(--border); border-radius:16px; padding:16px; }
+    .feat-card h4 { font-size:1rem; font-weight:800; margin-bottom:4px; }
+    .feat-card p { font-size:.85rem; color:var(--muted); }
+    .disc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .disc-card { background:var(--card); border:1.5px solid var(--border); border-radius:16px; padding:18px; cursor:pointer; transition:.25s; }
+    .disc-card:hover { border-color:var(--accent); transform:translateY(-3px); box-shadow:0 12px 28px var(--glow); }
+    .disc-card .tag { margin-bottom:8px; }
+    .disc-card h4 { font-size:1.02rem; font-weight:800; margin-bottom:4px; }
+    .disc-card p { font-size:.85rem; color:var(--muted); }
+    .why-list { list-style:none; max-width:640px; margin:0 auto; }
+    .why-list li { position:relative; padding:10px 14px 10px 14px; padding-right:38px; margin-bottom:8px; background:var(--card);
+      border:1px solid var(--border); border-radius:12px; font-size:.92rem; }
+    .why-list li::before { content:attr(data-n); position:absolute; right:10px; top:50%; transform:translateY(-50%);
+      width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:.75rem; font-weight:800;
+      display:flex; align-items:center; justify-content:center; }
+    .faq { max-width:720px; margin:0 auto; }
+    .faq details { background:var(--card); border:1.5px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+    .faq summary { font-weight:700; cursor:pointer; font-size:.98rem; list-style:none; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary::after { content:"+"; float:left; color:var(--accent2); font-weight:800; font-size:1.2rem; line-height:1; }
+    .faq details[open] summary::after { content:"−"; }
+    .faq details p { margin-top:10px; color:var(--muted); font-size:.9rem; }
+    .sec-sub { text-align:center; color:var(--muted); font-size:.92rem; margin-bottom:16px; }
+
+    /* ===== v3 ===== */
+    .fs-ads { position:relative; padding:0; }
+    .fs-stage { position:relative; margin:0 auto; overflow:hidden; background:var(--bg2); height:calc(100vh - 66px); width:100%; border-radius:0; box-shadow:0 20px 50px rgba(0,0,0,.35); transition:none; }
+    .fs-slide { position:absolute; inset:0; opacity:0; transition:opacity .8s ease; cursor:pointer; z-index:1; }
+    .fs-slide.active { opacity:1; z-index:2; }
+    .fs-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+    .fs-dots { position:absolute; bottom:14px; left:0; right:0; display:flex; justify-content:center; gap:8px; z-index:3; }
+    .fs-dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.5); cursor:pointer; transition:.3s; }
+    .fs-dot.active { background:#fff; width:26px; border-radius:6px; }
+    .tagline-strip { background:var(--bg2); border-bottom:1px solid var(--border); padding:14px 12px; text-align:center; }
+    .tagline-strip img { max-width:100%; height:auto; max-height:70px; display:inline-block; }
+    .loy-poster { position:relative; max-width:460px; margin:0 auto; border-radius:22px; overflow:hidden; border:1.5px solid var(--accent); cursor:pointer; box-shadow:0 14px 40px var(--glow); transition:.3s; }
+    .loy-poster:hover { transform:translateY(-3px); }
+    .loy-poster img { width:100%; display:block; }
+    .loy-hint { position:absolute; bottom:0; left:0; right:0; padding:14px; text-align:center; font-weight:800; background:linear-gradient(transparent,rgba(10,47,114,.95)); color:#fff; }
+    .loy-panel { max-width:640px; margin:0 auto; max-height:0; overflow:hidden; transition:max-height .5s ease, opacity .4s; opacity:0; }
+    .loy-panel.open { max-height:900px; opacity:1; }
+    .loy-panel-inner { background:var(--card); border:1.5px solid var(--border); border-radius:18px; padding:20px 18px; margin-top:16px; }
+    .loy-panel h3 { font-size:1.15rem; font-weight:800; margin-bottom:12px; color:var(--accent2); }
+    .loy-panel ol { padding-right:20px; margin-bottom:18px; }
+    .loy-panel li { margin-bottom:10px; font-size:.98rem; }
+    .gc-img { height:120px; border-radius:14px; overflow:hidden; margin-bottom:10px; background:var(--bg2); }
+    .gc-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .game-card { padding:12px; }
+    .game-card h4 { font-size:.95rem; }
+    .games-grid { grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
+    .proofs-grid .proof-item img { aspect-ratio:auto; }
+    /* ===== v4 overrides ===== */
+    .fs-ads { padding:14px 0 4px; }
+    .fs-stage { height:auto; width:100%; max-width:760px; aspect-ratio:16/9; margin:0 auto; border-radius:20px;
+      border:1.5px solid var(--border); box-shadow:0 14px 36px var(--glow); background:var(--bg2); }
+    .fs-slide img { object-fit:contain; background:var(--bg2); }
+    .tagline-strip { padding:12px; }
+    .game-card { padding:16px 10px; }
+    .game-card .gc-img { width:104px; height:104px; margin:0 auto 12px; border-radius:26px; border:1.5px solid var(--border);
+      box-shadow:0 10px 26px rgba(0,0,0,.4); background:var(--bg2); }
+    .game-card:hover .gc-img { box-shadow:0 14px 34px var(--glow); }
+    /* ===== v5 ===== */
+    .fs-stage { max-width:1280px !important; width:calc(100% - 32px) !important; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    @media (max-width:820px) { .two-col { grid-template-columns:1fr; } }
+    .two-col .suggest-box, .two-col .price-box { max-width:none; }
+    .price-box input { width:100%; background:var(--bg2); border:1.5px solid var(--border); border-radius:13px; padding:12px; color:var(--text); font-family:inherit; font-size:.95rem; outline:none; margin-bottom:12px; }
+    .price-box input:focus, .price-box textarea:focus { border-color:var(--accent); }
+    .price-box textarea { width:100%; min-height:110px; background:var(--bg2); border:1.5px solid var(--border); border-radius:13px; padding:12px; color:var(--text); font-family:inherit; font-size:.95rem; resize:vertical; outline:none; margin-bottom:12px; }
+    .price-note { font-size:.8rem; color:var(--muted); text-align:center; margin-top:10px; }
+    .soc-row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px 0; }
+    .soc-link { padding:8px 15px; border-radius:50px; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; font-weight:700; font-size:.85rem; transition:.2s; }
+    .soc-link:hover { border-color:var(--accent); color:var(--accent2); }
+    /* ===== v10 ===== */
+    .pos-card { display:flex; flex-direction:column; }
+    .pc-title { font-size:1.25rem; font-weight:800; color:var(--accent2); text-align:center; margin-bottom:12px; }
+    .pos-card .loy-poster { max-width:none; }
+    .tagline-text { font-size:1.05rem; font-weight:700; color:var(--text); margin:0; }
+    .wk-list { list-style:none; padding:0; margin-bottom:6px; }
+    .wk-list li { position:relative; padding-right:20px; margin-bottom:8px; font-size:.95rem; }
+    .wk-list li::before { content:"•"; position:absolute; right:4px; color:var(--accent2); font-weight:800; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="sb-overlay" id="sb-overlay" onclick="toggleSidebar(false)"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head"><span>القائمة</span><button class="icon-btn" onclick="toggleSidebar(false)">✕</button></div>
+    <a class="sb-link" onclick="sbGo(function(){showView('home')})">🏠 الرئيسية</a>
+    <div class="sb-label">الألعاب</div>
+    <a class="sb-link" onclick="sbGame('genshin')">Genshin Impact</a>
+    <a class="sb-link" onclick="sbGame('hsr')">Honkai: Star Rail</a>
+    <a class="sb-link" onclick="sbGame('wuwa')">Wuthering Waves</a>
+    <a class="sb-link" onclick="sbGame('nte')">Neverness to Everness</a>
+    <div class="sb-label">الخصومات والعروض</div>
+    <a class="sb-link" onclick="sbAnchor('discounts')">🔥 قائمة الخصومات</a>
+    <a class="sb-link" onclick="sbAnchor('loyalty')">🎁 برنامج الولاء</a>
+    <a class="sb-link" onclick="sbAnchor('creators')">🎬 صناع المحتوى</a>
+    <a class="sb-link" onclick="sbGo(openWelkin)">🌙 ولكمون</a>
+    <div class="sb-label">مساعدة</div>
+    <a class="sb-link" onclick="sbAnchor('faq')">❓ الأسئلة الشائعة</a>
+    <a class="sb-link" href="https://t.me/Respect_stor" target="_blank">📩 تيليجرام</a>
+  </aside>
+
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <a href="#" class="logo" onclick="showView('home');return false;">
+          <img src="logo.png" alt="Respect Store" />
+          <div class="logo-text">Respect <span>Store</span></div>
+        </a>
+        <div class="nav-actions">
+          <button class="icon-btn" onclick="toggleSidebar()" title="القائمة">☰</button>
+          <button class="icon-btn" onclick="toggleTheme()" title="الوضع">🌓</button>
+          <button class="icon-btn" onclick="showView('home')" title="الرئيسية">🏠</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div id="view-home" class="view active">
+
+    <!-- 1) الصور الإعلانية: شاشة كاملة متحركة كل 3 ثواني، تصغر عند التمرير -->
+    <section class="fs-ads" id="ads">
+      <div class="fs-stage" id="fs-stage">
+        <div class="fs-slide active" onclick="openGame('wuwa')"><img src="ad-wuwa.jpg" alt="تفريم ويذرنق ويفز - Respect Store" /></div>
+        <div class="fs-slide" onclick="openGame('nte')"><img src="ad-nte.jpg" alt="تفريم NTE - Respect Store" /></div>
+        <div class="fs-slide" onclick="openGame('genshin')"><img src="ad-genshin.jpg" alt="تفريم قنشن امباكت - Respect Store" /></div>
+        <div class="fs-dots">
+          <span class="fs-dot active" onclick="goAd(0);resetAdTimer()"></span>
+          <span class="fs-dot" onclick="goAd(1);resetAdTimer()"></span>
+          <span class="fs-dot" onclick="goAd(2);resetAdTimer()"></span>
+        </div>
+      </div>
+    </section>
+    <div class="tagline-strip"><p class="tagline-text">تفريم، تطوير شخصيات، حسابات جاهزة، ولكمون شهري – كل شيء في مكان واحد.</p></div>
+
+    <!-- 2) نظام الولاء: الضغط يعرض الشروط -->
+    <section class="section" id="loyalty">
+      <div class="container">
+        <div class="section-title">
+          <h2>الولاء والعروض الشهرية</h2>
+          <p>اضغط على الصورة لعرض الشروط</p>
+        </div>
+        <div class="two-col">
+          <div class="pos-card">
+            <h3 class="pc-title">نظام الولاء</h3>
+            <div class="loy-poster" onclick="togglePanel('loy-panel','loy-hint','اضغط لعرض الشروط ▼','إخفاء الشروط ▲')">
+              <img src="loyalty.jpg" alt="نظام الولاء - Respect Store" />
+              <span class="loy-hint" id="loy-hint">اضغط لعرض الشروط ▼</span>
+            </div>
+            <div class="loy-panel" id="loy-panel">
+              <div class="loy-panel-inner">
+                <h3 style="font-size:1.35rem;">اطلب 3 طلبيات والرابعة مجانا !</h3>
+                <p style="margin-bottom:12px;color:var(--muted);">الطلب الرابع يختاره العميل من الخدمات التالية:</p>
+                <ol>
+                  <li>تتوفر تفريم 30 سحبة مجانية في جميع ألعاب القاتشا، بحد أقصى.</li>
+                  <li>تطوير برج منطقة إلى الحد الأقصى حسب اختيار العميل.</li>
+                  <li>تجميع موارد التطوير (كتب + مورا).</li>
+                  <li>تطوير 3 شخصيات إلى مستوى 90، بحد أقصى.</li>
+                </ol>
+                <button class="btn btn-primary btn-full" onclick="window.open('https://t.me/Respect_stor?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن نظام الولاء'),'_blank')">استفسر عن نظام الولاء</button>
+              </div>
+            </div>
+          </div>
+          <div class="pos-card">
+            <h3 class="pc-title">Welkin Moon - القمر المميز</h3>
+            <div class="loy-poster" onclick="togglePanel('wk-panel','wk-hint','اضغط لعرض الشروط ▼','إخفاء الشروط ▲')">
+              <img src="welkin.jpg" alt="Welkin Moon - القمر المميز - Respect Store" />
+              <span class="loy-hint" id="wk-hint">اضغط لعرض الشروط ▼</span>
+            </div>
+            <div class="loy-panel" id="wk-panel">
+              <div class="loy-panel-inner">
+                <h3 style="font-size:1.35rem;">الشروط</h3>
+                <ul class="wk-list">
+                  <li>كل بداية شهر، أي عميل يطلب خدمة يدخل تلقائياً في سحب ولكمون الشهري.</li>
+                </ul>
+                <h3 style="font-size:1.1rem;margin-top:16px;">ما فائدة ولكمون؟</h3>
+                <p style="margin-bottom:10px;color:var(--muted);">ولكمون بطاقة شهرية تعطيك جواهر وبرايموجيم يومياً، فتجمع سحوبات أكثر بدون دفع إضافي.</p>
+                <ul class="wk-list">
+                  <li>300 جواهر قنشن فوري عند التفعيل</li>
+                  <li>90 برايموجيم يومياً لمدة 30 يوم</li>
+                  <li>في نهاية الشهر يعطيك من 2700 إلى 3000 برايموجيم</li>
+                </ul>
+                <button class="btn btn-primary btn-full" style="margin-top:14px;" onclick="window.open('https://t.me/Respect_stor?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن Welkin Moon'),'_blank')">استفسر عن Welkin Moon</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) الألعاب المدعومة + الخصومات -->
+    <section class="section" id="games" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-title">
+          <h2>الألعاب المدعومة</h2>
+          <p>اضغط على اللعبة لفتح صفحة خدماتها وحساباتها</p>
+        </div>
+        <div class="games-grid">
+          <div class="game-card" onclick="openGame('genshin')">
+            <div class="gc-img"><img src="genshin-icon.jpg" alt="Genshin Impact" /></div>
+            <h4>Genshin Impact</h4>
+          </div>
+          <div class="game-card" onclick="openGame('hsr')">
+            <div class="gc-img"><img src="hsr-icon.jpg" alt="Honkai: Star Rail" /></div>
+            <h4>Honkai: Star Rail</h4>
+          </div>
+          <div class="game-card" onclick="openGame('wuwa')">
+            <div class="gc-img"><img src="wuwa.jpg" alt="Wuthering Waves" /></div>
+            <h4>Wuthering Waves</h4>
+          </div>
+          <div class="game-card" onclick="openGame('nte')">
+            <div class="gc-img"><img src="nte.jpg" alt="Neverness to Everness" /></div>
+            <h4>Neverness to Everness</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="discounts" style="padding-top:10px;">
+      <div class="container">
+        <div class="section-title">
+          <h2>🔥 قائمة الخصومات</h2>
+          <p>عروض حصرية لعملاء ريسبكت</p>
+        </div>
+        <div class="disc-grid">
+          <div class="disc-card" onclick="openWelkin()">
+            <span class="tag">شهرياً</span>
+            <h4>ولكمون مجاناً</h4>
+            <p>كل بداية شهر شحن ولكمون مجاني لكل عميل طلب خلال نفس الشهر.</p>
+          </div>
+          <div class="disc-card" onclick="document.getElementById('loyalty').scrollIntoView({behavior:'smooth'})">
+            <span class="tag">نظام الولاء</span>
+            <h4>تفريم وتطوير مجاني</h4>
+            <p>اطلع على شروط نظام الولاء واستفد من المزايا.</p>
+          </div>
+          <div class="disc-card" onclick="window.open('https://t.me/Respect_stor','_blank')">
+            <span class="tag">تيليجرام</span>
+            <h4>عروض جديدة</h4>
+            <p>تابع القناة لأحدث الخصومات والعروض المؤقتة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صناع المحتوى -->
+    <section class="section" id="creators" style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>🎬 لصنّاع المحتوى</h2>
+          <p>اذا انت صانع محتوى / مبدع تواصل معنا نسوي لك كود خصم</p>
+          <button class="btn btn-primary" onclick="window.open('https://t.me/Respect_stor?text='+encodeURIComponent('السلام عليكم، أنا صانع محتوى وأبي كود خصم'),'_blank')">تواصل معنا</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) هل نحن ثقة + تقييم العملاء -->
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="section-title">
+          <h2>هل نحن ثقة؟</h2>
+          <p>صور الثقة وتقييمات العملاء الحقيقيين</p>
+        </div>
+        <div class="proofs-grid">
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof1.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof2.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof3.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof4.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof5.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof6.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof7.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+          <div class="proof-item"><span class="proof-badge">Respect Official</span><img src="proofs/proof8.jpg" alt="تقييم عميل" loading="lazy" /><div class="proof-wm">إثبات رسمي • متجر Respect فقط</div></div>
+        </div>
+        <div class="stats-row" style="margin-bottom:44px;">
+          <div class="stat-card"><div class="stat-num">10/10</div><div class="stat-label">متوسط التقييم</div></div>
+          <div class="stat-card"><div class="stat-num">100+</div><div class="stat-label">عميل راضٍ</div></div>
+          <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-label">دعم متواصل</div></div>
+          <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">نسبة الإنجاز</div></div>
+        </div>
+
+        <div class="section-title">
+          <h2>خدماتنا وبماذا نساعدك</h2>
+          <p>كل ما تحتاجه للعب بأفضل سعر وأسرع وقت</p>
+        </div>
+        <div class="feat-grid" style="margin-bottom:40px;">
+          <div class="feat-card"><h4>تفريم الويشات</h4><p>ويشات من المهام اليومية والأسبوعية والأحداث لكل الألعاب المدعومة.</p></div>
+          <div class="feat-card"><h4>ويشات جاهزة (رصيد)</h4><p>أسعار خاصة لرصيد ليبيانا لخدمات تفريم الويشات وتطوير الشخصيات.</p></div>
+          <div class="feat-card"><h4>تطوير الشخصيات</h4><p>رفع مستوى الشخصيات والأسلحة والأبراج بالمستوى الذي تبيه.</p></div>
+          <div class="feat-card"><h4>إنهاء المحتوى</h4><p>أبيس، مسرح الخيال، المهام الرئيسية والجانبية، وغيرها.</p></div>
+          <div class="feat-card"><h4>حسابات جاهزة</h4><p>حسابات قنشن متوفرة مع توضيح الحالة والتفريم قبل الشراء.</p></div>
+          <div class="feat-card"><h4>ولكمون شهري</h4><p>شحن ولكمون مجاني للعملاء الطالبين خلال الشهر.</p></div>
+        </div>
+
+        <div class="section-title">
+          <h2>ليش ريسبكت؟</h2>
+          <p>10 أسباب تخلّيك تختارنا</p>
+        </div>
+        <ul class="why-list" style="margin-bottom:44px;">
+          <li data-n="1">أسعار رمزية ومنافسة جداً مقارنة بالسوق</li>
+          <li data-n="2">سرعة تنفيذ عالية – معظم الطلبات خلال ساعات</li>
+          <li data-n="3">ثقة مثبتة بآلاف التقييمات الحقيقية 10/10</li>
+          <li data-n="4">دعم متواصل 24/7 عبر تيليجرام</li>
+          <li data-n="5">أمان كامل للحساب – طرق آمنة 100%</li>
+          <li data-n="6">شفافية تامة في الأسعار والوقت المتوقع</li>
+          <li data-n="7">إمكانية طلب كميات مخصصة حسب احتياجك</li>
+          <li data-n="8">خبرة طويلة في جميع ألعاب القاتشا الرئيسية</li>
+          <li data-n="9">عروض شهرية حصرية مثل ولكمون وبرنامج الولاء</li>
+          <li data-n="10">نحن الأنسب للاعب الكادح اللي يبغى نتائج بدون تعب</li>
+        </ul>
+
+        <div class="section-title" id="faq">
+          <h2>الأسئلة الشائعة</h2>
+          <p>إجابات سريعة قبل ما تطلب</p>
+        </div>
+        <div class="faq" style="margin-bottom:30px;">
+          <details>
+            <summary>هل يوجد سعر أفضل من أسعارنا؟ اذكر اسم المتجر أو رابط</summary>
+            <p>إذا لقيت سعر أفضل، أرسل لنا اسم المتجر أو الرابط عبر تيليجرام، ونراجع العرض ونخبرك بأقرب سعر نقدر نقدمه لك.</p>
+          </details>
+          <details>
+            <summary>هل أنتم ثقة؟</summary>
+            <p>نعم، لدينا تقييمات إيجابية من عملائنا وإثباتات موثقة في قسم الثقة أعلاه. ابدأ بطلب صغير وشوف بنفسك.</p>
+          </details>
+          <details>
+            <summary>كم تستغرق الخدمة؟</summary>
+            <p>معظم الطلبات تنفذ خلال ساعات. بعض الخدمات تحتاج فحص الحساب أولاً، وهذا نوضحه لك قبل التأكيد.</p>
+          </details>
+          <details>
+            <summary>هل حسابي آمن؟</summary>
+            <p>نستخدم طرق آمنة، ولا نطلب منك كلمة المرور الأساسية للحساب في أي خدمة.</p>
+          </details>
+          <details>
+            <summary>كيف أطلب؟</summary>
+            <p>اختر اللعبة، ثم الخدمة، ثم الكمية، واضغط "اطلب الآن عبر تيليجرام".</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="suggestions" style="padding-top:10px;">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <div class="section-title">
+              <h2>الاقتراحات والشكاوى</h2>
+              <p>رأيك يهمنا ويساعدنا نتحسن</p>
+            </div>
+            <div class="suggest-box">
+              <textarea id="suggest-text" placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea>
+              <button class="btn btn-primary btn-full" onclick="sendSuggestion()">إرسال</button>
+              <p id="suggest-msg" style="margin-top:10px;text-align:center;color:var(--success);display:none;">شكراً لك! تم استلام اقتراحك ✓</p>
+            </div>
+          </div>
+          <div id="price-compare">
+            <div class="section-title">
+              <h2>هل يوجد سعر أفضل من أسعارنا؟</h2>
+              <p>نرحب بالمقارنة — اذكر اسم المتجر أو أرسل رابطه وسنراجع العرض</p>
+            </div>
+            <div class="suggest-box price-box">
+              <input type="text" id="pc-store" placeholder="اسم المتجر (اختياري)" />
+              <input type="text" id="pc-link" placeholder="رابط المتجر أو العرض (اختياري)" />
+              <textarea id="pc-text" placeholder="اذكر اسم اللعبة والخدمة والسعر المعروض"></textarea>
+              <button class="btn btn-primary btn-full" onclick="sendPriceCompare()">إرسال للمراجعة عبر تيليجرام</button>
+              <p class="price-note">نقارن نفس الخدمة والكمية وشروط التنفيذ حتى تكون المقارنة عادلة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>جاهز تبدأ؟</h2>
+          <p>تواصل معنا الآن • رد سريع خلال دقائق</p>
+          <div class="soc-row">
+            <a class="btn btn-primary btn-sm" href="https://t.me/Respect_stor" target="_blank" rel="noopener">تيليجرام</a>
+            <a class="soc-link" href="https://www.tiktok.com/@respect_store1" target="_blank" rel="noopener">TikTok</a>
+            <a class="soc-link" href="https://www.facebook.com/RespectStore1" target="_blank" rel="noopener">Facebook</a>
+            <a class="soc-link" href="https://x.com/RespectStore001" target="_blank" rel="noopener">X</a>
+            <a class="soc-link" href="https://www.instagram.com/genshinstor_res" target="_blank" rel="noopener">Instagram</a>
+            <a class="soc-link" href="https://whatsapp.com/channel/_u3ntf" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-game" class="view">
+    <div class="container">
+      <div class="page-header">
+        <button class="back-btn" onclick="showView('home')">← العودة</button>
+        <div class="big-icon" id="game-big-icon">GI</div>
+        <h1 id="game-title">Genshin Impact</h1>
+        <p id="game-sub">خدمات وحسابات هذه اللعبة</p>
+      </div>
+
+      <!-- Side menu -->
+      <div class="game-side-menu" id="game-side-menu">
+        <button class="side-menu-btn active" data-tab="services" onclick="switchGameTab('services')">1. الخدمات</button>
+        <button class="side-menu-btn" data-tab="accounts" id="tab-accounts-btn" onclick="switchGameTab('accounts')">2. الحسابات</button>
+      </div>
+
+      <!-- Services first -->
+      <div id="tab-services">
+        <div class="section-title" style="text-align:right;margin-bottom:14px;">
+          <h2 style="font-size:1.3rem;">الخدمات</h2>
+        </div>
+        <div class="services-list" id="game-services"></div>
+      </div>
+
+      <!-- Accounts after -->
+      <div id="tab-accounts" class="hidden">
+        <div class="section-title" style="text-align:right;margin-bottom:14px;">
+          <h2 style="font-size:1.3rem;">حسابات للبيع</h2>
+          <p>جميع الحسابات قنشن • الحالة محدثة</p>
+        </div>
+        <div class="accounts-grid" id="accounts-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-service" class="view">
+    <div class="container">
+      <div class="svc-detail">
+        <button class="back-btn" onclick="backToGame()">← العودة للخدمات</button>
+        <div class="cover"><img id="svc-img" src="" alt="" /></div>
+        <h1 id="svc-title"></h1>
+        <p class="desc" id="svc-desc"></p>
+        <div class="why-us">
+          <h3>لماذا تختار ريسبكت؟</h3>
+          <ul id="why-us-list"></ul>
+        </div>
+        <div class="qty-section">
+          <h3>اختر الكمية / الباقة</h3>
+          <div class="qty-options" id="qty-options"></div>
+          <div class="custom-qty">
+            <input type="number" id="custom-amount" placeholder="أو اكتب عدد مخصص..." min="1" oninput="selectCustom()" />
+          </div>
+        </div>
+        <div class="order-box">
+          <div class="total"><span>الإجمالي التقريبي:</span><strong id="total-price">$0</strong></div>
+          <button class="btn btn-primary btn-full" onclick="placeOrder()">اطلب الآن عبر تيليجرام</button>
+          <p class="order-note">ملاحظة: قد نحتاج فحص الحساب أولاً قبل تأكيد بعض الطلبات</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-welkin" class="view">
+    <div class="container">
+      <div class="svc-detail">
+        <button class="back-btn" onclick="showView('home')">← العودة</button>
+        <div class="cover"><img src="events/welkin.jpg" alt="ولكمون" /></div>
+        <h1>Welkin Moon - القمر المميز</h1>
+        <p class="desc">
+          كل بداية شهر، متجر Respect يشحن <strong>ولكمون (Blessing of the Welkin Moon)</strong> مجاناً 
+          لكل عميل طلب أي خدمة منا خلال نفس الشهر. هذه هديتنا الشهرية لدعم عملائنا الكادحين.
+        </p>
+        <div class="why-us">
+          <h3>ماذا يفيدك ولكمون؟</h3>
+          <ul>
+            <li>300 جواهر قنشن فوري عند التفعيل</li>
+            <li>90 برايموجيم يومياً لمدة 30 يوم</li>
+            <li>يساعدك تجمع ويشات أسرع بدون دفع إضافي</li>
+            <li>مثالي للاعبين اللي يلعبون يومياً</li>
+            <li>يقلل تكلفة التفريم على المدى الطويل</li>
+            <li>هدية تقدير من ريسبكت لعملائه المخلصين</li>
+            <li>يتم الشحن تلقائياً في بداية كل شهر للطلبات المؤهلة</li>
+            <li>لا تحتاج تطلبه بشكل منفصل إذا طلبت خدمة في نفس الشهر</li>
+          </ul>
+        </div>
+        <div class="order-box">
+          <button class="btn btn-primary btn-full" onclick="window.open('https://t.me/Respect_stor?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن عرض ولكمون الشهري'),'_blank')">تواصل للاستفسار</button>
+          <p class="order-note">العرض ساري على الطلبات المكتملة خلال الشهر الحالي</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="logo" style="justify-content:center;margin-bottom:8px;">
+        <img src="logo.png" style="width:34px;height:34px;" alt="" />
+        <div class="logo-text">Respect <span>Store</span></div>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showView('home');return false;">الرئيسية</a>
+        <a href="#" onclick="showView('home');setTimeout(()=>document.getElementById('trust').scrollIntoView(),80);return false;">أدلة الثقة</a>
+        <a href="#" onclick="showView('home');setTimeout(()=>document.getElementById('suggestions').scrollIntoView(),80);return false;">الاقتراحات</a>
+        <a href="https://t.me/Respect_stor" target="_blank">تيليجرام</a>
+      </div>
+      <p>© 2026 Respect Store. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    const whyUsPoints = [
+      "أسعار رمزية ومنافسة جداً مقارنة بالسوق",
+      "سرعة تنفيذ عالية – معظم الطلبات خلال ساعات",
+      "ثقة مثبتة بآلاف التقييمات الحقيقية 10/10",
+      "دعم متواصل 24/7 عبر تيليجرام",
+      "أمان كامل للحساب – طرق آمنة 100%",
+      "شفافية تامة في الأسعار والوقت المتوقع",
+      "إمكانية طلب كميات مخصصة حسب احتياجك",
+      "خبرة طويلة في جميع ألعاب القاتشا الرئيسية",
+      "عروض شهرية حصرية (مثل ولكمون)",
+      "نحن الأنسب للاعب الكادح اللي يبغى نتائج بدون تعب"
+    ];
+
+    const games = {
+      genshin: {
+        name: 'Genshin Impact', short: 'GI',
+        color: 'linear-gradient(135deg,#3b82f6,#60a5fa)',
+        accounts: [
+          { img:'accounts/acc1.jpg', title:'حساب متعدد الشخصيات', status:'sold', note:'تفريم ضعيف • بيتي شخصيات ص6 • أسلحة ص4 • ربط نظيف' },
+          { img:'accounts/acc2.jpg', title:'حساب شخصيات قوية', status:'sold', note:'تفريم ضعيف جداً • بيتي شخصيات صفحة 5 • أسلحة 0 • ربط نظيف' },
+          { img:'accounts/acc3.jpg', title:'حساب متنوع + سلاح', status:'available', note:'تفريم ضعيف-متوسط • بيتي شخصيات ص13 • أسلحة ص3 • ربط نظيف' },
+          { img:'accounts/acc4.jpg', title:'حساب شخصيات مضمونة', status:'available', note:'تفريم ضعيف-متوسط • بيتي شخصيات مضمون • أسلحة 0 • ربط نظيف' },
+          { img:'accounts/acc5.jpg', title:'حساب متوسط القوة', status:'available', note:'تفريم متوسط • بيتي شخصيات ص12 • أسلحة ص3 • ربط نظيف' }
+        ],
+        services: [
+          {
+            id:'gi-farm', title:'تفريم الويشات (Primogems)',
+            img:'offers/genshin-farm.jpg',
+            desc:'تبغى تكون الأقوى في قنشن بدون ما تضيع ساعات طويلة؟ متجر ريسبكت يفرملك الويشات من المهام اليومية والأسبوعية والأحداث والعالم المفتوح بأعلى سرعة وأفضل سعر. الخدمة مصممة للاعب الكادح اللي يبغى نتائج حقيقية.',
+            options:[
+              {amount:10,price:3,label:'10 ويش'},{amount:15,price:5,label:'15 ويش'},{amount:20,price:7,label:'20 ويش'},
+              {amount:25,price:10,label:'25 ويش'},{amount:30,price:15,label:'30 ويش'},{amount:35,price:16,label:'35 ويش'},
+              {amount:40,price:20,label:'40 ويش'},{amount:45,price:24,label:'45 ويش'},{amount:50,price:35,label:'50 ويش'},
+              {amount:60,price:40,label:'60 ويش'},{amount:70,price:47,label:'70 ويش'},{amount:80,price:50,label:'80 ويش'},{amount:85,price:56,label:'85 ويش'}
+            ], unit:'ويش', pricePer:0.7
+          },
+          {
+            id:'gi-wish', title:'تفريم ويشات جاهزة (رصيد)',
+            img:'offers/genshin-wish.jpg',
+            desc:'ويشات جاهزة للسحب فوراً عبر رصيد ليبيانا بأسعار خاصة. مثالي إذا تبغى تسحب الشخصية الجديدة بدون انتظار. توصيل سريع وآمن.',
+            options:[
+              {amount:10,price:7,label:'10 ويش'},{amount:20,price:14,label:'20 ويش'},{amount:30,price:22,label:'30 ويش'},
+              {amount:40,price:32,label:'40 ويش'},{amount:50,price:45,label:'50 ويش'},{amount:60,price:55,label:'60 ويش'},{amount:80,price:70,label:'80 ويش'}
+            ], unit:'ويش', pricePer:0.9
+          },
+          {
+            id:'gi-char', title:'تطوير الشخصيات',
+            img:'offers/genshin-story.jpg',
+            desc:'خايف ما تلحق الشخصية الجديدة؟ خذها من ريسبكت وأنت حليتها. نرفع مستوى الشخصية والأبراج والأسلحة والكتب بالمستوى اللي تبيه بأسعار رمزية (غالباً 6-7 آسيا).',
+            options:[
+              {amount:1,price:6,label:'شخصية واحدة'},{amount:2,price:11,label:'شخصيتين'},
+              {amount:3,price:15,label:'3 شخصيات'},{amount:5,price:22,label:'5 شخصيات'}
+            ], unit:'شخصية', pricePer:6
+          },
+          {
+            id:'gi-content', title:'إنهاء المحتوى والمهام',
+            img:'offers/genshin-content.jpg',
+            desc:'ما عندك وقت تخلص أبيس أو مسرح الخيال أو المهام؟ ريسبكت يخلصه عنك. يشمل الأبيس، مسرح الخيال، الأستيجان أونسلت، والمهام الرئيسية والجانبية.',
+            options:[
+              {amount:1,price:5,label:'أبيس'},{amount:1,price:7,label:'مسرح الخيال'},
+              {amount:1,price:3,label:'أستيجان أونسلت'},{amount:1,price:12,label:'باقة محتوى كاملة'}
+            ], unit:'محتوى', pricePer:5
+          }
+        ]
+      },
+      hsr: {
+        name:'Honkai: Star Rail', short:'HSR',
+        color:'linear-gradient(135deg,#a855f7,#c084fc)',
+        accounts:[],
+        services:[{
+          id:'hsr-farm', title:'تفريم الويشات والموارد',
+          img:'offers/hsr-farm.jpg',
+          desc:'تبغى تكون الأفضل في ستار ريل؟ ريسبكت يفرملك الويشات (Jade) والموارد بأسعار تنافسية وسرعة عالية من المهام اليومية والأسبوعية والأحداث.',
+          options:[
+            {amount:4,price:2,label:'3-4 ويش'},{amount:7,price:4,label:'6-7 ويش'},{amount:14,price:8,label:'12-14 ويش'},
+            {amount:16,price:9,label:'14-16 ويش'},{amount:24,price:14,label:'22-24 ويش'},{amount:28,price:16,label:'25-28 ويش'},
+            {amount:40,price:24,label:'38-40 ويش'},{amount:45,price:26,label:'42-45 ويش'},{amount:55,price:32,label:'52-55 ويش'},
+            {amount:62,price:36,label:'58-62 ويش'},{amount:72,price:42,label:'68-72 ويش'},{amount:85,price:48,label:'80-85 ويش'},{amount:90,price:50,label:'85-90 ويش'}
+          ], unit:'ويش', pricePer:0.6
+        }]
+      },
+      wuwa: {
+        name:'Wuthering Waves', short:'WW',
+        color:'linear-gradient(135deg,#f59e0b,#fbbf24)',
+        accounts:[],
+        services:[{
+          id:'ww-farm', title:'تفريم الويشات والموارد',
+          img:'offers/wuwa-farm.jpg',
+          desc:'تبغى تكون الأفضل في ويذرنق ويفز؟ ريسبكت يفرملك الويشات والموارد بأفضل سعر وسرعة من المهام والأحداث والعالم.',
+          options:[
+            {amount:10,price:2,label:'10 ويش'},{amount:15,price:3,label:'15 ويش'},{amount:20,price:4,label:'20 ويش'},
+            {amount:25,price:5,label:'25 ويش'},{amount:30,price:7,label:'30 ويش'},{amount:35,price:8,label:'35 ويش'},
+            {amount:40,price:9,label:'40 ويش'},{amount:50,price:15,label:'50 ويش'},{amount:60,price:22,label:'60 ويش'},
+            {amount:65,price:33,label:'65 ويش'},{amount:70,price:40,label:'70 ويش'}
+          ], unit:'ويش', pricePer:0.5
+        }]
+      },
+      nte: {
+        name:'Neverness to Everness', short:'NTE',
+        color:'linear-gradient(135deg,#06b6d4,#22d3ee)',
+        accounts:[],
+        services:[{
+          id:'nte-farm', title:'تفريم الويشات',
+          img:'offers/nte-farm.jpg',
+          desc:'تبغى تكون الأفضل في نيفرنس تو إيفرنس؟ ريسبكت يفرملك بأسعار واضحة وسريعة. يُفضل فحص مستوى التفريم في الحساب أولاً.',
+          options:[
+            {amount:10,price:2,label:'10 ويش'},{amount:15,price:4,label:'15 ويش'},{amount:20,price:5,label:'20 ويش'},
+            {amount:25,price:6,label:'25 ويش'},{amount:30,price:7,label:'30 ويش'},{amount:40,price:12,label:'40 ويش'},
+            {amount:50,price:16,label:'50 ويش'},{amount:60,price:21,label:'60 ويش'},{amount:70,price:35,label:'70 ويش'}
+          ], unit:'ويش', pricePer:0.5
+        }]
+      }
+    };
+
+    let currentGame = null, currentService = null, selectedQty = null, selectedPrice = 0;
+
+    function showView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGame(key) {
+      currentGame = key;
+      const g = games[key];
+      document.getElementById('game-big-icon').style.background = g.color;
+      document.getElementById('game-big-icon').textContent = g.short;
+      document.getElementById('game-title').textContent = g.name;
+      document.getElementById('game-sub').textContent = 'خدمات' + (g.accounts.length ? ' وحسابات' : '') + ' هذه اللعبة';
+
+      // Accounts tab button
+      const accBtn = document.getElementById('tab-accounts-btn');
+      if (g.accounts && g.accounts.length) {
+        accBtn.style.display = '';
+        const accList = document.getElementById('accounts-list');
+        accList.innerHTML = '';
+        g.accounts.forEach(a => {
+          const el = document.createElement('div');
+          el.className = 'acc-card';
+          el.onclick = () => {
+            if (a.status === 'sold') {
+              alert('هذا الحساب غير متوفر حالياً');
+              return;
+            }
+            const msg = 'السلام عليكم، أبي أستفسر عن الحساب:\n' + a.title + '\n' + a.note + '\nالحالة: متوفر';
+            window.open('https://t.me/Respect_stor?text=' + encodeURIComponent(msg), '_blank');
+          };
+          const statusText = a.status === 'available' ? 'متوفر' : 'غير متوفر';
+          el.innerHTML = '<span class="acc-status ' + a.status + '">' + statusText + '</span><img src="' + a.img + '" alt="' + a.title + '" loading="lazy" /><div class="acc-info"><h4>' + a.title + '</h4><p>' + a.note + '</p></div>';
+          accList.appendChild(el);
+        });
+      } else {
+        accBtn.style.display = 'none';
+      }
+
+      // Services
+      const list = document.getElementById('game-services');
+      list.innerHTML = '';
+      g.services.forEach((s, i) => {
+        const el = document.createElement('div');
+        el.className = 'service-item';
+        el.onclick = () => openService(key, i);
+        el.innerHTML = '<img src="' + s.img + '" alt="' + s.title + '" loading="lazy" /><div class="info"><h3>' + s.title + '</h3><p>' + s.desc.substring(0,85) + '...</p></div>';
+        list.appendChild(el);
+      });
+
+      // Default to services tab
+      switchGameTab('services');
+      showView('game');
+    }
+
+    function switchGameTab(tab) {
+      document.querySelectorAll('.side-menu-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.side-menu-btn[data-tab="'+tab+'"]').classList.add('active');
+      document.getElementById('tab-services').classList.toggle('hidden', tab !== 'services');
+      document.getElementById('tab-accounts').classList.toggle('hidden', tab !== 'accounts');
+    }
+
+    function openService(gameKey, idx) {
+      currentGame = gameKey;
+      currentService = games[gameKey].services[idx];
+      selectedQty = null; selectedPrice = 0;
+
+      document.getElementById('svc-img').src = currentService.img;
+      document.getElementById('svc-title').textContent = currentService.title;
+      document.getElementById('svc-desc').textContent = currentService.desc;
+      document.getElementById('total-price').textContent = '$0';
+      document.getElementById('custom-amount').value = '';
+
+      document.getElementById('why-us-list').innerHTML = whyUsPoints.map(p => '<li>' + p + '</li>').join('');
+
+      const opts = document.getElementById('qty-options');
+      opts.innerHTML = '';
+      currentService.options.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = 'qty-btn';
+        btn.innerHTML = '<span class="amount">' + o.label + '</span><span class="price">$' + o.price + '</span>';
+        btn.onclick = () => selectQty(o, btn);
+        opts.appendChild(btn);
+      });
+      showView('service');
+    }
+
+    function selectQty(opt, btn) {
+      document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      selectedQty = opt.amount; selectedPrice = opt.price;
+      document.getElementById('total-price').textContent = '$' + opt.price;
+      document.getElementById('custom-amount').value = '';
+    }
+
+    function selectCustom() {
+      const val = parseInt(document.getElementById('custom-amount').value) || 0;
+      if (val <= 0) { selectedQty=null; selectedPrice=0; document.getElementById('total-price').textContent='$0'; return; }
+      document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('active'));
+      selectedQty = val;
+      selectedPrice = Math.max(2, Math.round(val * (currentService.pricePer || 0.6)));
+      document.getElementById('total-price').textContent = '~$' + selectedPrice;
+    }
+
+    function placeOrder() {
+      if (!selectedQty) { alert('الرجاء اختيار الكمية أولاً'); return; }
+      const g = games[currentGame];
+      const msg = 'السلام عليكم، أبي أطلب من موقع Respect Store:\nاللعبة: ' + g.name + '\nالخدمة: ' + currentService.title + '\nالكمية: ' + selectedQty + ' ' + currentService.unit + '\nالسعر التقريبي: $' + selectedPrice;
+      window.open('https://t.me/Respect_stor?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function backToGame() { openGame(currentGame); }
+    function openWelkin() { showView('welkin'); }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.getAttribute('data-theme') === 'light') {
+        html.removeAttribute('data-theme'); localStorage.setItem('respect-theme','dark');
+      } else {
+        html.setAttribute('data-theme','light'); localStorage.setItem('respect-theme','light');
+      }
+    }
+    if (localStorage.getItem('respect-theme') === 'light') document.documentElement.setAttribute('data-theme','light');
+
+    function sendSuggestion() {
+      const text = document.getElementById('suggest-text').value.trim();
+      if (!text) { alert('اكتب اقتراحك أولاً'); return; }
+      document.getElementById('suggest-msg').style.display = 'block';
+      document.getElementById('suggest-text').value = '';
+    }
+
+    document.addEventListener('contextmenu', e => { if (e.target.closest('.proof-item')) e.preventDefault(); });
+
+    function toggleSidebar(force) {
+      const s = document.getElementById('sidebar'), o = document.getElementById('sb-overlay');
+      const open = (force === undefined) ? !s.classList.contains('open') : force;
+      s.classList.toggle('open', open); o.classList.toggle('show', open);
+    }
+    function sbGo(fn) { toggleSidebar(false); setTimeout(fn, 60); }
+    function sbGame(k) { toggleSidebar(false); setTimeout(() => openGame(k), 60); }
+    function sbAnchor(id) {
+      toggleSidebar(false); showView('home');
+      setTimeout(() => document.getElementById(id).scrollIntoView({ behavior: 'smooth' }), 120);
+    }
+
+    let adIdx = 0, adTimer = null;
+    function goAd(i) {
+      const slides = document.querySelectorAll('.fs-slide'), dots = document.querySelectorAll('.fs-dot');
+      adIdx = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('active', k === adIdx));
+      dots.forEach((d, k) => d.classList.toggle('active', k === adIdx));
+    }
+    function resetAdTimer() { clearInterval(adTimer); adTimer = setInterval(() => goAd(adIdx + 1), 3000); }
+    resetAdTimer();
+
+
+    function togglePanel(panelId, hintId, openText, closeText) {
+      const open = document.getElementById(panelId).classList.toggle('open');
+      document.getElementById(hintId).textContent = open ? closeText : openText;
+    }
+    function sendPriceCompare() {
+      const store = document.getElementById('pc-store').value.trim();
+      const link = document.getElementById('pc-link').value.trim();
+      const text = document.getElementById('pc-text').value.trim();
+      if (!store && !link && !text) { alert('اكتب اسم المتجر أو الرابط أو تفاصيل العرض'); return; }
+      const msg = 'السلام عليكم، أبي أقارن سعر:\n' + (store ? 'المتجر: ' + store + '\n' : '') + (link ? 'الرابط: ' + link + '\n' : '') + (text ? 'التفاصيل: ' + text : '');
+      window.open('https://t.me/Respect_stor?text=' + encodeURIComponent(msg), '_blank');
+    }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
+  </script>
+</body>
+</html>
